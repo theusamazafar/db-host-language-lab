@@ -16,7 +16,7 @@ cursor.execute("SELECT ContactID, Name, Phone, Department FROM dbo.Contacts ORDE
 
 # 4. Fetch the result, one row at a time
 for row in cursor.fetchall():
-    print(f"{row.ContactID:>3}  {row.Name:<15} {row.Phone:<12} {row.Department}")
+    print(f"{row.ContactID:>3}  {row.Name:<18} {row.Phone:<12} {row.Department}")
 
 # Exercise 1: print how many contacts are in the table
 cursor.execute("SELECT COUNT(*) FROM dbo.Contacts")

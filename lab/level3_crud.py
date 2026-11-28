@@ -12,7 +12,7 @@ cursor = conn.cursor()
 def show_all():
     cursor.execute("SELECT ContactID, Name, Phone FROM dbo.Contacts ORDER BY ContactID")
     for row in cursor.fetchall():
-        print(f"  {row.ContactID:>3}  {row.Name:<15} {row.Phone}")
+        print(f"  {row.ContactID:>3}  {row.Name:<18} {row.Phone}")
 
 
 def add_contact():

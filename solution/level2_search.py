@@ -1,7 +1,7 @@
 """
 Level 2 - Use input from the user in a query (safely).
 Run:  python level2_search.py
-Try the name:   Lin
+Try the name:   son
 Then try:       ' OR '1'='1
 """
 from db_config import get_connection
@@ -23,6 +23,6 @@ safe_sql = "SELECT Name, Phone FROM dbo.Contacts WHERE Name LIKE ?"
 cursor.execute(safe_sql, "%" + keyword + "%")
 print("\nSafe result:")
 for row in cursor.fetchall():
-    print(f"  {row.Name:<15} {row.Phone}")
+    print(f"  {row.Name:<18} {row.Phone}")
 
 conn.close()

@@ -38,3 +38,5 @@ bash .devcontainer/setup.sh
 ## Stop the codespace when you finish
 
 github.com/codespaces > the codespace's **...** menu > **Stop codespace**. A stopped codespace does not use your free hours.
+
+When you open a stopped codespace again, SQL Server needs 1 to 2 minutes to start. If a program says `Login timeout expired`, wait and run it again.

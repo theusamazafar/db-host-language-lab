@@ -23,14 +23,14 @@ CREATE TABLE dbo.Contacts (
 GO
 
 INSERT INTO dbo.Contacts (Name, Phone, Department, Email) VALUES
- (N'Chen Mei-Ling',  '05-272-0411', N'Information Management', 'mlchen@ccu.edu.tw'),
- (N'Lin Wei-Ting',   '05-272-0412', N'Information Management', 'wtlin@ccu.edu.tw'),
- (N'Wang Chih-Hao',  '05-272-0520', N'Accounting',             'chwang@ccu.edu.tw'),
- (N'Huang Ya-Wen',   '05-272-0631', N'Finance',                'ywhuang@ccu.edu.tw'),
- (N'Lee Jun-Kai',    '05-272-0745', N'Computer Science',       'jklee@ccu.edu.tw'),
- (N'Chang Hsin-Yi',  '05-272-0858', N'Library',                'hychang@ccu.edu.tw'),
- (N'Wu Tsung-Han',   '05-272-0962', N'Information Management', 'thwu@ccu.edu.tw'),
- (N'Tsai Pei-Shan',  '05-272-1073', N'Student Affairs',        'pstsai@ccu.edu.tw');
+ (N'Emily Johnson',  '05-272-0411', N'Information Management', 'ejohnson@ccu.edu.tw'),
+ (N'Michael Anderson', '05-272-0412', N'Information Management', 'manderson@ccu.edu.tw'),
+ (N'Sarah Williams', '05-272-0520', N'Accounting',             'swilliams@ccu.edu.tw'),
+ (N'David Brown',    '05-272-0631', N'Finance',                'dbrown@ccu.edu.tw'),
+ (N'Jessica Taylor', '05-272-0745', N'Computer Science',       'jtaylor@ccu.edu.tw'),
+ (N'James Wilson',   '05-272-0858', N'Library',                'jwilson@ccu.edu.tw'),
+ (N'Olivia Martin',  '05-272-0962', N'Information Management', 'omartin@ccu.edu.tw'),
+ (N'Daniel Clark',   '05-272-1073', N'Student Affairs',        'dclark@ccu.edu.tw');
 GO
 
 SELECT * FROM dbo.Contacts;
