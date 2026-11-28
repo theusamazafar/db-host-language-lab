@@ -6,7 +6,10 @@ Python + Flask host server + SQL Server, all running in GitHub Codespaces.
 
 1. Sign in to GitHub.
 2. On this page click **Code** > **Codespaces** > **Create codespace on main**.
-3. Wait until the terminal shows `PhoneBookDB ready` and `LibraryDB ready` (the first start takes a few minutes).
+3. Wait 3 to 6 minutes. GitHub builds two containers: Python (the host) and SQL Server (`db`).
+4. If VS Code asks **Do you trust the authors of the files in this folder?**, click **Trust Folder & Continue**.
+5. The codespace is ready when the bottom-left corner shows **Codespaces: your-codespace-name**.
+6. Check the database: in the terminal type `cd lab` then `python level1_connect.py`. You should see 8 contacts.
 
 ## Levels
 
