@@ -1,7 +1,7 @@
 """
 Level 2 - Use input from the user in a query (safely).
 Run:  python level2_search.py
-Try the name:   son
+Try the name:   Da
 Then try:       ' OR '1'='1
 """
 from db_config import get_connection

@@ -40,9 +40,9 @@ CREATE TABLE dbo.Loans (
 GO
 
 INSERT INTO dbo.Members (MemberID, Name, Email) VALUES
- (1001, N'Emily Johnson', 'ejohnson@ccu.edu.tw'),
- (1002, N'Michael Anderson', 'manderson@ccu.edu.tw'),
- (1003, N'Sarah Williams', 'swilliams@ccu.edu.tw');
+ (1001, N'Tom',              'tom@ccu.edu.tw'),
+ (1002, N'John',             'john@ccu.edu.tw'),
+ (1003, N'David',            'david@ccu.edu.tw');
 
 INSERT INTO dbo.Books (BookID, Title, Author, Copies, Available) VALUES
  (1, N'Database System Concepts',          N'Silberschatz', 3, 3),
