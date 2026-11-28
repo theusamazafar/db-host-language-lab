@@ -1,0 +1,33 @@
+{
+  "name": "Database Host-Language Lab",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "forwardPorts": [5000, 5001],
+  "portsAttributes": {
+    "5000": { "label": "Level 4 telephone directory" },
+    "5001": { "label": "Level 5 library" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-mssql.mssql"],
+      "settings": {
+        "mssql.connections": [
+          {
+            "profileName": "Lab SQL Server",
+            "server": "db",
+            "authenticationType": "SqlLogin",
+            "user": "sa",
+            "password": "Lab@2026pass",
+            "savePassword": true,
+            "database": "PhoneBookDB",
+            "encrypt": "Mandatory",
+            "trustServerCertificate": true
+          }
+        ]
+      }
+    }
+  }
+}

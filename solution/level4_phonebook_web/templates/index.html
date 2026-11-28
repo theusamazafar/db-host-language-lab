@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CCU Telephone Directory</title>
+  <style>
+    body  { font-family: Arial, sans-serif; margin: 30px; }
+    table { border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #999; padding: 6px 12px; text-align: left; }
+    th    { background: #eee; }
+    .msg  { color: #b00; font-weight: bold; }
+    form.inline { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>CCU Telephone Directory</h1>
+
+  {% if message %}<p class="msg">{{ message }}</p>{% endif %}
+
+  <form method="get" action="/">
+    Search name or department: <input name="q" value="{{ q }}">
+    <button>Search</button>
+  </form>
+
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Phone</th><th>Department</th><th></th></tr>
+    {% for c in contacts %}
+    <tr>
+      <td>{{ c.ContactID }}</td><td>{{ c.Name }}</td><td>{{ c.Phone }}</td><td>{{ c.Department }}</td>
+      <td>
+        <form class="inline" method="post" action="/delete/{{ c.ContactID }}">
+          <button>Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Add a contact</h2>
+  <form method="post" action="/add">
+    Name <input name="name" required>
+    Phone <input name="phone" required>
+    Department <input name="department">
+    <button>Add</button>
+  </form>
+</body>
+</html>
