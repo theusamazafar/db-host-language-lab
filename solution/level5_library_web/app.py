@@ -50,7 +50,6 @@ def borrow():
     return redirect(url_for("index", msg=result.Message))
 
 
-# Exercise 5a: return a book by calling dbo.sp_ReturnBook
 @app.route("/return/<int:loan_id>", methods=["POST"])
 def return_book(loan_id):
     conn = db()
@@ -62,19 +61,19 @@ def return_book(loan_id):
     return redirect(url_for("index", msg=msg))
 
 
-# Exercise 5b: list loans that are not returned and are past their due date
+# Exercise 5: open loans past their due date, with member name, title and days late
 @app.route("/overdue")
 def overdue():
+    sql = """SELECT L.LoanID, M.Name, B.Title, L.DueDate,
+                    DATEDIFF(DAY, L.DueDate, GETDATE()) AS DaysLate
+             FROM dbo.Loans L
+             JOIN dbo.Members M ON M.MemberID = L.MemberID
+             JOIN dbo.Books   B ON B.BookID   = L.BookID
+             WHERE L.ReturnDate IS NULL AND L.DueDate < CAST(GETDATE() AS DATE)
+             ORDER BY DaysLate DESC"""
     conn = db()
     cursor = conn.cursor()
-    cursor.execute("""
-        SELECT L.LoanID, M.Name, B.Title, L.DueDate,
-               DATEDIFF(DAY, L.DueDate, GETDATE()) AS DaysLate
-        FROM dbo.Loans L
-        JOIN dbo.Members M ON M.MemberID = L.MemberID
-        JOIN dbo.Books   B ON B.BookID   = L.BookID
-        WHERE L.ReturnDate IS NULL AND L.DueDate < CAST(GETDATE() AS DATE)
-        ORDER BY DaysLate DESC""")
+    cursor.execute(sql)
     rows = cursor.fetchall()
     conn.close()
     return render_template("overdue.html", rows=rows)

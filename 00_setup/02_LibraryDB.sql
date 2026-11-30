@@ -9,6 +9,9 @@ GO
 USE LibraryDB;
 GO
 
+IF OBJECT_ID('dbo.LoanLog', 'U') IS NOT NULL DROP TABLE dbo.LoanLog;
+IF OBJECT_ID('dbo.vw_OverdueLoans', 'V') IS NOT NULL DROP VIEW dbo.vw_OverdueLoans;
+IF OBJECT_ID('dbo.sp_AddBook', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_AddBook;
 IF OBJECT_ID('dbo.Loans', 'U')   IS NOT NULL DROP TABLE dbo.Loans;
 IF OBJECT_ID('dbo.Books', 'U')   IS NOT NULL DROP TABLE dbo.Books;
 IF OBJECT_ID('dbo.Members', 'U') IS NOT NULL DROP TABLE dbo.Members;

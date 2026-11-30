@@ -50,21 +50,26 @@ def borrow():
     return redirect(url_for("index", msg=result.Message))
 
 
-# Exercise 5a: return a book by calling dbo.sp_ReturnBook
 @app.route("/return/<int:loan_id>", methods=["POST"])
 def return_book(loan_id):
-    # TODO: connect, EXEC dbo.sp_ReturnBook with a ? parameter,
-    #       fetchone(), close, and put result.Message in msg
-    msg = "Return is not implemented yet."
+    conn = db()
+    cursor = conn.cursor()
+    cursor.execute("EXEC dbo.sp_ReturnBook @LoanID = ?", loan_id)
+    result = cursor.fetchone()
+    conn.close()
+    msg = result.Message
     return redirect(url_for("index", msg=msg))
 
 
-# Exercise 5b: list loans that are not returned and are past their due date
+# Exercise 5: open loans past their due date, with member name, title and days late
 @app.route("/overdue")
 def overdue():
-    # TODO: connect, SELECT open loans whose DueDate is before today
-    #       (JOIN Members and Books), fetchall() into rows, close
-    rows = []
+    sql = "SELECT TOP 0 1 AS LoanID, '' AS Name, '' AS Title, NULL AS DueDate, 0 AS DaysLate"   # write your query
+    conn = db()
+    cursor = conn.cursor()
+    cursor.execute(sql)
+    rows = cursor.fetchall()
+    conn.close()
     return render_template("overdue.html", rows=rows)
 
 

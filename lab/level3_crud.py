@@ -33,8 +33,9 @@ def update_phone():
     contact_id = int(input("ContactID: "))
     new_phone = input("New phone: ")
     # Exercise 3: change the phone of this contact, then commit
-    # TODO: UPDATE the phone with ? parameters, then commit
-    cursor.execute("SELECT 1")   # replace this line
+    sql = "SELECT 1"   # write the UPDATE statement
+    cursor.execute(sql, new_phone, contact_id)
+    conn.commit()
     print(cursor.rowcount, "row(s) updated.")
 
 

@@ -33,7 +33,8 @@ def update_phone():
     contact_id = int(input("ContactID: "))
     new_phone = input("New phone: ")
     # Exercise 3: change the phone of this contact, then commit
-    cursor.execute("UPDATE dbo.Contacts SET Phone = ? WHERE ContactID = ?", new_phone, contact_id)
+    sql = "UPDATE dbo.Contacts SET Phone = ? WHERE ContactID = ?"
+    cursor.execute(sql, new_phone, contact_id)
     conn.commit()
     print(cursor.rowcount, "row(s) updated.")
 

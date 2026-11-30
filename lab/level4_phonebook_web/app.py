@@ -50,7 +50,12 @@ def add():
 # Exercise 4: delete a contact when its Delete button is pressed
 @app.route("/delete/<int:contact_id>", methods=["POST"])
 def delete(contact_id):
-    # TODO: connect, DELETE the contact with a ? parameter, commit, close
+    sql = "SELECT 1"   # write the DELETE statement
+    conn = get_connection("PhoneBookDB")
+    cursor = conn.cursor()
+    cursor.execute(sql, contact_id)
+    conn.commit()
+    conn.close()
     return redirect(url_for("index", msg="Contact deleted."))
 
 

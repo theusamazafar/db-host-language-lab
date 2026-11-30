@@ -13,15 +13,20 @@ Python + Flask host server + SQL Server, all running in GitHub Codespaces.
 
 ## Levels
 
-Work in the `lab` folder. The `solution` folder has the finished code.
+Work in the `lab` folder. The Python code is given; each exercise is the SQL marked `# Exercise`. The `solution` folder has the answers.
 
-| Level | Command (in the terminal) | Exercise |
+| Level | Command (in the terminal) | SQL to write |
 |---|---|---|
-| 1 | `cd lab` then `python level1_connect.py` | print the number of contacts |
-| 2 | `python level2_search.py` | safe LIKE search with a `?` parameter |
-| 3 | `python level3_crud.py` | finish `update_phone()` |
-| 4 | `cd level4_phonebook_web` then `python app.py`, open port 5000 | finish the Delete button |
-| 5 | `cd ../level5_library_web` then `python app.py`, open port 5001 | return a book; overdue list |
+| 1 | `cd lab` then `python level1_connect.py` | contacts per department: `GROUP BY`, `COUNT` |
+| 2 | `python level2_search.py` | `LIKE` on two columns with `?` parameters |
+| 3 | `python level3_crud.py` | `UPDATE ... WHERE` with parameters |
+| 4 | `cd level4_phonebook_web` then `python app.py` (port 5000) | `DELETE ... WHERE` |
+| 5 | `cd ../level5_library_web` then `python app.py` (port 5001) | overdue loans: `JOIN`, `DATEDIFF` |
+| 6a | run `level6_sql/6a_view.sql`, then `python run_6a.py` | `CREATE VIEW` |
+| 6b | run `6b_procedure.sql`, then `python run_6b.py "Learning SQL" "Beaulieu" 2` | `CREATE PROCEDURE` |
+| 6c | run `6c_trigger.sql`, then `python run_6c.py 1002 1` | `CREATE TRIGGER` |
+
+Run a `.sql` file: `sqlcmd -S db -U sa -P "$DB_PASSWORD" -C -i 6a_view.sql`, or open it and press **Ctrl+Shift+E**.
 
 Stop a web server with **Ctrl+C**.
 

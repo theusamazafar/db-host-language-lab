@@ -18,8 +18,11 @@ cursor.execute("SELECT ContactID, Name, Phone, Department FROM dbo.Contacts ORDE
 for row in cursor.fetchall():
     print(f"{row.ContactID:>3}  {row.Name:<18} {row.Phone:<12} {row.Department}")
 
-# Exercise 1: print how many contacts are in the table
-# TODO: run SELECT COUNT(*) and print the total
+# Exercise 1: number of contacts per department, largest first
+sql = "SELECT 'write your query here' AS Department, 0 AS Total"
+print()
+for row in cursor.execute(sql).fetchall():
+    print(f"{row.Department:<25} {row.Total}")
 
 # 5. Close the connection
 conn.close()

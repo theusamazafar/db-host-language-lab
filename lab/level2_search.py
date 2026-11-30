@@ -18,9 +18,10 @@ cursor.execute(unsafe_sql)
 print("Unsafe result:", cursor.fetchall())
 
 # RIGHT: a parameter (?). The server treats the input as a value, never as SQL.
-# Exercise 2: search names that CONTAIN the keyword, using a parameter
-# TODO: replace the next line with a LIKE query that uses a ? parameter
-cursor.execute("SELECT Name, Phone FROM dbo.Contacts WHERE 1 = 0")
+# Exercise 2: names OR departments that contain the keyword (two ? parameters)
+safe_sql = "SELECT Name, Phone FROM dbo.Contacts WHERE 1 = 0"   # write your query
+pattern = "%" + keyword + "%"
+cursor.execute(safe_sql, pattern, pattern)
 print("\nSafe result:")
 for row in cursor.fetchall():
     print(f"  {row.Name:<18} {row.Phone}")
