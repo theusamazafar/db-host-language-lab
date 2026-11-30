@@ -10,6 +10,7 @@ cursor = conn.cursor()
 cursor.execute("EXEC dbo.sp_BorrowBook @MemberID = ?, @BookID = ?", member_id, book_id)
 print(cursor.fetchone().Message)
 cursor.execute("SELECT LogID, LoanID, MemberID, BookID, LoggedAt FROM dbo.LoanLog ORDER BY LogID")
+print(f"{'LogID':>5} {'LoanID':>6} {'MemberID':>8} {'BookID':>6}  LoggedAt")
 for row in cursor.fetchall():
-    print(row.LogID, row.LoanID, row.MemberID, row.BookID, row.LoggedAt.strftime("%Y-%m-%d %H:%M:%S"))
+    print(f"{row.LogID:>5} {row.LoanID:>6} {row.MemberID:>8} {row.BookID:>6}  {row.LoggedAt:%Y-%m-%d %H:%M:%S}")
 conn.close()

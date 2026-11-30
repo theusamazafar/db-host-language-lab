@@ -19,7 +19,7 @@ print("Unsafe result:", cursor.fetchall())
 
 # RIGHT: a parameter (?). The server treats the input as a value, never as SQL.
 # Exercise 2: names OR departments that contain the keyword (two ? parameters)
-safe_sql = "SELECT Name, Phone FROM dbo.Contacts WHERE 1 = 0"   # write your query
+safe_sql = "SELECT Name, Phone FROM dbo.Contacts WHERE 1 = 0 AND ? = ?"   # write your query
 pattern = "%" + keyword + "%"
 cursor.execute(safe_sql, pattern, pattern)
 print("\nSafe result:")
